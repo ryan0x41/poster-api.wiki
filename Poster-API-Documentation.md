@@ -36,7 +36,7 @@ Example password: `Hello@123`
 ---
 #### Login User
 
-**Endpoint:** `POST /user/login 
+**Endpoint:** `POST /user/login`
 
 **Request Body:** 
 
@@ -66,6 +66,63 @@ Example password: `Hello@123`
         "username": "exampleUser",
         "email": "example@example.com"
     }
+}
+```
+
+---
+#### Get User Profile
+
+**Endpoint:** `GET /user/profile/:username`
+
+**Example:**
+
+```http
+GET /user/profile/0xryan
+```
+
+**Response:**
+
+```json
+{
+  "message": "retrieved user successfully",
+  "user": {
+    "id": "user-id-here",
+    "username": "exampleUser",
+    "email": "example@example.com",
+    "profileImageUrl": "https://res.cloudinary.com/image.jpg",
+    "accountCreation": 1738198517933
+  }
+}
+```
+
+---
+#### Update User Info
+
+**Endpoint:** `POST /user/update-info`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Request Body:**
+
+```json
+{
+	"newEmail": "example@example.com",
+	"newUsername": "exampleUser"
+}
+```
+
+**Response:**
+
+> since the website holds information like **username** and **email** within the `authToken` itself, we need to update the `authToken` when we make a change to either the **username** and or **email**
+
+```json
+{
+	"message": "updated info successfully",
+	"token": "some-auth-token"
 }
 ```
 
@@ -121,6 +178,8 @@ image=@/path/to/image.jpg
 
 ```json
 {
+	"message": "image uploaded successfully",
+	"userId": "user-id-here",
 	"imageUrl": "https://cloudinary.com/image.jpg"
 }
 ```
@@ -163,7 +222,7 @@ Cookie: authToken=your-auth-token
 ---
 #### Get Posts by a User
 
-**Endpoint:** `GET /post/author/{userId}`
+**Endpoint:** `GET /post/author/:userId`
 
 **Example:**
 
