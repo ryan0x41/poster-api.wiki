@@ -215,6 +215,7 @@ Cookie: authToken=your-auth-token
 
 ```json
 {
+	"message": "post created successfully",
 	"id": "post-id"
 }
 ```
@@ -233,19 +234,22 @@ GET /post/author/user-id-here
 **Response:**
 
 ```json
-[
-  {
-    "_id": "17a3cbde1edffac36ef56df0",
-    "postId": "post-id-here",
-    "title": "my fourth post!",
-    "content": "content of my fourth post!",
-    "author": "user-id-here",
-    "postDate": "2025-02-05T20:36:46.975Z",
-    "likes": 0,
-    "likedBy": [],
-    "images": []
-  }
-]
+{
+  "message": "posts retrieved successfully",
+  "posts": [
+    {
+      "_id": "67a3cbde1e0ffac36eb56df0",
+      "postId": "post-id-here",
+      "title": "my fourth post!",
+      "content": "content of my fourth post!",
+      "author": "user-id-here",
+      "postDate": "2025-02-05T20:36:46.975Z",
+      "likes": 0,
+      "likedBy": [],
+      "images": []
+    }
+  ]
+}
 ```
 
 ---
@@ -275,6 +279,7 @@ Content-Type: application/json
 
 ```json
 {
+	"message": "comment created successfully",
 	"commentId": "new-comment-id-here"
 }
 ```
@@ -341,6 +346,28 @@ image=@/path/to/image.jpg
 
 ```json
 {
+	"message": "image uploaded successfully",
 	"imageUrl": "https://cloudinary.com/image.jpg"
+}
+```
+
+---
+### Error handling
+
+> any request that errors an error message will be available in the response, look for the key `error`
+
+**Endpoint:** `ANY`
+
+**Request Body**:
+
+```bash
+ANY
+```
+
+**Response:**
+
+```json
+{
+	"error": "error message"
 }
 ```
