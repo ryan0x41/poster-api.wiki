@@ -1,4 +1,3 @@
-
 ---
 ### User Authentication and Actions
 
@@ -61,11 +60,7 @@ Example password: `Hello@123`
 ```json
 {
     "message": "user created successfully",
-    "user": {
-        "id": "user-id-here",
-        "username": "exampleUser",
-        "email": "example@example.com"
-    }
+    "token": "some-auth-token"
 }
 ```
 
@@ -156,7 +151,6 @@ Cookie: authToken=your-auth-token
 ```
 
 ---
-
 #### Update Profile Picture
 
 **Endpoint:** `POST /user/profile-image`
@@ -181,6 +175,81 @@ image=@/path/to/image.jpg
 	"message": "image uploaded successfully",
 	"userId": "user-id-here",
 	"imageUrl": "https://cloudinary.com/image.jpg"
+}
+```
+
+---
+#### Follow/Unfollow a User
+
+**Endpoint:** `POST /user/follow`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Request Body:**
+
+```json
+{
+	"userIdToFollow": "user-id-here"
+}
+```
+
+**Response:**
+
+```json
+{
+    "message": "user followed successfully"
+}
+```
+
+*or if the user has followed already*
+
+```json
+{
+    "message": "user unfollowed successfully"
+}
+```
+
+---
+#### Get Home Feed
+
+**Endpoint:** `GET /user/feed/:page`
+
+**Headers**:
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Example:**
+
+```http
+GET /user/feed/:page
+```
+
+**Response:**
+
+```json
+{
+    "message": "user feed retrieved successfully",
+    "posts": [
+        {
+            "postId": "some-post-id",
+            "title": "this is a post title",
+            "content": "content content content",
+            "author": "some-user-id",
+            "postDate": "2025-02-10T23:57:55.948Z",
+            "likes": 0,
+            "likedBy": [],
+            "images": []
+        }
+    ],
+    "page": 1
 }
 ```
 
@@ -228,7 +297,7 @@ Cookie: authToken=your-auth-token
 **Example:**
 
 ```http
-GET /post/author/user-id-here
+GET /post/author/:userId
 ```
 
 **Response:**
@@ -238,7 +307,6 @@ GET /post/author/user-id-here
   "message": "posts retrieved successfully",
   "posts": [
     {
-      "_id": "67a3cbde1e0ffac36eb56df0",
       "postId": "post-id-here",
       "title": "my fourth post!",
       "content": "content of my fourth post!",
@@ -247,6 +315,72 @@ GET /post/author/user-id-here
       "likes": 0,
       "likedBy": [],
       "images": []
+    }
+  ]
+}
+```
+
+---
+#### Get Post By ID
+
+**Endpoint:** `GET /post/:postId`
+
+**Example**:
+
+```http
+GET /post/:postId
+```
+
+**Response:**
+
+```json
+{
+  "message": "success",
+  "post": {
+    "postId": "88eccb23-803b-40b8-af4d-03da3680c576",
+    "title": "title",
+    "content": "something",
+    "author": "c4927223-6990-4200-ba84-6b525d007263",
+    "postDate": "2025-02-08T16:29:23.386Z",
+    "likes": 0,
+    "likedBy": [],
+    "images": [],
+    "comments": []
+  }
+}
+```
+
+---
+#### Search Post By Query
+
+> **note:** the query supports regular expressions, and the query can be either the post title or content, the search is case-insensitive
+
+**Endpoint:** `POST /post/search`
+
+**Headers:**
+
+```bash
+Content-Type: application/json
+```
+
+**Request Body:**
+
+```json
+{
+	"searchQuery": "post title or some content"
+}
+```
+
+**Response:**
+
+```json
+{
+  "message": "posts found",
+  "posts": [
+    {
+      "postId": "post-id-here",
+      "title": "title",
+      "authorId": "user-id-here"
     }
   ]
 }
@@ -319,6 +453,153 @@ Content-Type: application/json
 {
 	"message": "like removed",
 	"commentId": "comment-id"
+}
+```
+
+---
+### Messaging and Conversations
+
+#### Start a Conversation
+
+**Endpoint:** `POST /conversation/create`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Request Body:**
+
+> **note:** you do not need to add yourself to the participants list if you are creating the conversation
+
+```json
+{
+	"participants": [
+		"some-user-id-here",
+		"another-user-id-here"
+	]
+}
+```
+
+**Response:**
+
+```json
+{
+	"message": "conversation started successfully",
+	"conversationId": "1e4ad0f6-3990-4537-b701-0a07b1ed4e71"
+}
+```
+
+---
+#### Send a Message 
+
+**Endpoint:** `POST /message/send`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Request Body:**
+
+```json
+{
+	"conversationId": "some-conversation-id",
+	"content": "hello world!"
+}
+```
+
+**Response:**
+
+```json
+{
+	"message": "message sent successfully"
+}
+```
+
+---
+#### Get All Conversation Information
+
+**Endpoint:** `GET /conversation/all`
+
+**Headers**:
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Example:**
+
+```http
+GET /conversation/all
+```
+
+**Response:**
+
+```json
+{
+  "message": "conversations retrieved successfully",
+  "conversations": [
+    {
+      "conversationId": "some-conversation-id",
+      "participants": [
+        "some-user-id",
+        "another-user-id"
+      ],
+      "createdAt": "2025-02-12T17:31:43.158Z"
+    }
+  ]
+}
+```
+
+---
+#### Get a Conversation Message Thread
+
+**Endpoint:** `GET /message/thread/:conversationId`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Example:**
+
+```http
+GET /message/thread/:conversationId
+```
+
+**Response:**
+
+```json
+{
+  "message": "message thread recieved",
+  "messages": [
+    {
+      "sender": "some-user-id",
+      "content": "hello guys",
+      "sendAt": "2025-02-12T17:59:37.784Z"
+    },
+    {
+      "sender": "some-user-id",
+      "content": "this is some message content",
+      "sendAt": "2025-02-12T17:59:42.426Z"
+    },
+    {
+      "sender": "some-user-id",
+      "content": "hello again",
+      "sendAt": "2025-02-12T19:19:54.968Z"
+    },
+    {
+      "sender": "some-user-id",
+      "content": "running out of things to say",
+      "sendAt": "2025-02-12T19:20:21.117Z"
+    }
+  ]
 }
 ```
 
