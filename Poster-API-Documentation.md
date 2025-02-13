@@ -1,3 +1,4 @@
+
 ---
 ### User Authentication and Actions
 
@@ -415,6 +416,71 @@ Content-Type: application/json
 {
 	"message": "comment created successfully",
 	"commentId": "new-comment-id-here"
+}
+```
+
+---
+#### Get Comment By ID
+
+**Endpoint:** `GET /comment/:commentId`
+
+**Example:**
+
+```http
+GET /comment/:commentId
+```
+
+**Response:**
+
+```json
+{
+  "message": "comment retrieved successfully",
+  "comment": {
+    "author": "some-user-id",
+    "content": "some comment content",
+    "postId": "some-post-id",
+    "likes": 0,
+    "likedBy": []
+  }
+}
+```
+
+---
+#### Get Comments by Post ID
+
+**Endpoint:** `GET /comment/post/:postId`
+
+**Example:**
+
+```http
+GET /comment/post/:postId
+```
+
+**Response:**
+
+```json
+{
+  "message": "comments retrieved successfully",
+  "comments": [
+    {
+      "commentId": "some-comment-id",
+      "author": "some-user-id",
+      "content": "hi, i really like this post, great work",
+      "postId": "some-post-id",
+      "likes": 1,
+      "likedBy": [
+        "some-user-id"
+      ]
+    },
+    {
+      "commentId": "some-comment-id",
+      "author": "some-user-id",
+      "content": "something something something",
+      "postId": "some-post-id",
+      "likes": 0,
+      "likedBy": []
+    }
+  ]
 }
 ```
 
