@@ -1,4 +1,3 @@
-
 ---
 ### User Authentication and Actions
 
@@ -291,6 +290,31 @@ Cookie: authToken=your-auth-token
 ```
 
 ---
+#### Delete a Post
+
+**Endpoint:** `DELETE /post/delete/:postId`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Example:**
+
+```http
+DELETE /post/delete/:postId
+```
+
+**Response:**
+
+```json
+{
+	"message": "success"
+}
+```
+
+---
 #### Get Posts by a User
 
 **Endpoint:** `GET /post/author/:userId`
@@ -416,6 +440,31 @@ Content-Type: application/json
 {
 	"message": "comment created successfully",
 	"commentId": "new-comment-id-here"
+}
+```
+
+---
+#### Delete a Comment
+
+**Endpoint:** `DELETE /commment/delete/:commentId`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Example:**
+
+```http
+DELETE /comment/delete/:postId
+```
+
+**Response:**
+
+```json
+{
+	"message": "success"
 }
 ```
 
