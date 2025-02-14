@@ -284,8 +284,8 @@ Cookie: authToken=your-auth-token
 
 ```json
 {
-	"message": "post created successfully",
-	"id": "post-id"
+    "message": "post created successfully",
+    "postId": "created-post-id"
 }
 ```
 
