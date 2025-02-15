@@ -868,7 +868,7 @@ Content-Type: multipart/form-data
 ---
 #### Get all Reports
 
-**Endpoint:** `GET /reports/all/:pageNumber?`
+**Endpoint:** `GET /report/all/:pageNumber?`
 
 **Headers:**
 *in a future update the `authToken` will have to be provided since admins should be the only ones to grab reports, i am just to lazy to implement it right now* #todo
