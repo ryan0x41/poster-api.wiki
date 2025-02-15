@@ -254,6 +254,59 @@ GET /user/feed/:page
 ```
 
 ---
+#### Get Following
+
+**Endpoint:** `GET /user/following/:userId`
+
+**Example:**
+
+```http
+GET /user/following/:userId
+```
+
+**Response:**
+
+```json
+{
+  "message": "user following retrieved successfully",
+  "following": [
+    {
+      "id": "some-user-id",
+      "username": "exampleUsername",
+      "accountCreation": 1739228095422
+    }
+  ]
+}
+```
+
+---
+#### Get Followers
+
+**Endpoint:** `GET /user/followers/:userId`
+
+**Example:**
+
+```http
+GET /user/followers/:userId
+```
+
+**Response:**
+
+```json
+{
+  "message": "user followers retrieved successfully",
+  "followers": [
+    {
+      "id": "some-user-id",
+      "username": "exampleUsername",
+      "accountCreation": 1739032110944,
+      "profileImageUrl": "https://res.cloudinary.com/something.jpg"
+    }
+  ]
+}
+```
+
+---
 ### Posts
 
 #### Create a Post 
@@ -767,3 +820,121 @@ ANY
 	"error": "error message"
 }
 ```
+
+---
+### Reporting and Report handling
+
+> a report can be made by **any** user, but only users with the `isAdmin` flag set as `true` can handle reports
+#### Create a report
+
+**Endpoint:** `POST /report/content`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: multipart/form-data
+```
+
+**Request:**
+
+```json
+{
+	"type": "post",
+	"idToReport": "post-id",
+	"userMessage": "i dont like this post!"
+}
+```
+
+*or*
+
+```json
+{
+	"type": "comment",
+	"idToReport": "comment-id",
+	"userMessage": "i dont like this comment!"
+}
+```
+
+**Response:**
+
+```json
+{
+    "message": "report created successfully",
+    "reportId": "some-report-id"
+}
+```
+
+---
+#### Get all Reports
+
+**Endpoint:** `GET /reports/all/:pageNumber?`
+
+**Headers:**
+*in a future update the `authToken` will have to be provided since admins should be the only ones to grab reports, i am just to lazy to implement it right now* #todo
+
+**Example:**
+
+```http
+GET /reports/all/1
+```
+
+**Response:**
+
+```json
+{
+  "message": "reports fetched successfully",
+  "reports": {
+    "page": 1,
+    "totalPages": 1,
+    "totalReports": 1,
+    "reports": [
+      {
+        "reportId": "some-report-id",
+        "idToReport": "some-content-id", // yeah change this to contentId
+        "type": "post", // post or comment
+        "userMessage": "i dont like this post!",
+        "reportedBy": "some-user-id"
+      }
+    ]
+  }
+}
+```
+
+---
+#### Process Report
+
+> when processing a report you should have `action` key, there are 4 types of actions
+
+1. **dismiss** - delete report, dont do anything
+2. **ban** - ban user that was reported, delete report
+3. **warn** - add a warning to the user who reported, delete content
+4. **delete** - delete content associated with report, delete report
+
+**Endpoint:** `POST /report/process`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: multipart/form-data
+```
+
+**Request:**
+
+```json
+{
+	"reportId": "some-report-id",
+	"action": "ban" // - dismiss, warn or delete
+}
+```
+
+**Response:**
+
+```json
+{
+	"message": "user banned successfully"
+}
+```
+
+---
