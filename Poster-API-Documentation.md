@@ -1,4 +1,3 @@
----
 ### User Authentication and Actions
 
 #### Register a User
@@ -307,6 +306,133 @@ GET /user/followers/:userId
 ```
 
 ---
+
+
+
+### Notifications
+
+> notifications are created automatically for the following user actions, **follow, message and comment**, each of these are associated with a `recipientId` the one who receives the notification
+#### Get Notification
+
+**Endpoint:** `GET /notification/:notificationId`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Example:**
+
+```http
+GET /notification/:notificationId
+```
+
+**Response:**
+
+```json
+{
+    "message": "notification recieved successfully",
+    "notification": {
+        "created": "2025-02-18T21:05:09.448Z",
+        "notificationId": "some-notification-id",
+        "recipientId": "some-user-id",
+        "notificationMessage": "exampleUser commented on your post.",
+        "contentRedirect": 0,
+        "read": false
+    }
+}
+```
+
+#### Get Notification Feed
+
+**Endpoint:** `GET /notification/all/:pageNumber?`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Example:**
+
+```http
+GET /notification/all/:pageNumber?
+```
+
+**Response:**
+
+```json
+{
+    "message": "notifications recieved successfully",
+    "page": 1,
+    "totalPages": 1,
+    "totalNotifications": 1,
+    "notifications": [
+        {
+            "created": "2025-02-18T21:05:09.448Z",
+            "notificationId": "some-notification-id",
+            "recipientId": "some-user-id",
+            "notificationMessage": "exampleUser commented on your post.",
+            "contentRedirect": 0,
+            "read": false
+        }
+    ]
+}
+```
+
+#### Read Notification
+
+**Endpoint:** `PATCH /notification/read/:notificationId`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Example:**
+
+```http
+PATCH /notification/read/:notificationId
+```
+
+**Response:**
+
+> the `read` key in the notification will now be set to `true`
+
+```json
+{
+    "message": "read receipt sent successfully"
+}
+```
+
+#### Delete Notification
+
+> once notifications have been read and have been lingering for some time, we can delete them
+
+**Endpoint:** `PATCH /notification/delete/:notificationId`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+```
+
+**Example:**
+
+```http
+PATCH /notification/delete/:notificationId
+```
+
+**Response:**
+
+```json
+{
+	"message": "deleted notification successfully"
+}
+```
+
 ### Posts
 
 #### Create a Post 
@@ -827,13 +953,13 @@ ANY
 > a report can be made by **any** user, but only users with the `isAdmin` flag set as `true` can handle reports
 #### Create a report
 
-**Endpoint:** `POST /report/content`
+**Endpoint:** `POST /report/create`
 
 **Headers:**
 
 ```
 Cookie: authToken=your-auth-token
-Content-Type: multipart/form-data
+Content-Type: application/json
 ```
 
 **Request:**
@@ -871,7 +997,10 @@ Content-Type: multipart/form-data
 **Endpoint:** `GET /report/all/:pageNumber?`
 
 **Headers:**
-*in a future update the `authToken` will have to be provided since admins should be the only ones to grab reports, i am just to lazy to implement it right now* #todo
+
+```
+Cookie: authToken=your-auth-token
+```
 
 **Example:**
 
@@ -917,7 +1046,7 @@ GET /reports/all/1
 
 ```
 Cookie: authToken=your-auth-token
-Content-Type: multipart/form-data
+Content-Type: application/json
 ```
 
 **Request:**
