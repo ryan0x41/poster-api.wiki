@@ -18,7 +18,7 @@ Example password: `Hello@123`
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -54,7 +54,7 @@ Example password: `Hello@123`
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -74,7 +74,7 @@ Example password: `Hello@123`
 GET /user/profile/0xryan
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -109,7 +109,7 @@ Cookie: authToken=your-auth-token
 }
 ```
 
-**Response:**
+**Response Body:**
 
 > since the website holds information like **username** and **email** within the `authToken` itself, we need to update the `authToken` when we make a change to either the **username** and or **email**
 
@@ -141,7 +141,7 @@ Cookie: authToken=your-auth-token
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -167,7 +167,7 @@ Content-Type: multipart/form-data
 image=@/path/to/image.jpg
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -197,7 +197,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -231,7 +231,7 @@ Content-Type: application/json
 GET /user/feed/:page
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -263,7 +263,7 @@ GET /user/feed/:page
 GET /user/following/:userId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -289,7 +289,7 @@ GET /user/following/:userId
 GET /user/followers/:userId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -328,7 +328,7 @@ Cookie: authToken=your-auth-token
 GET /notification/:notificationId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -360,7 +360,7 @@ Cookie: authToken=your-auth-token
 GET /notification/all/:pageNumber?
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -397,7 +397,7 @@ Cookie: authToken=your-auth-token
 PATCH /notification/read/:notificationId
 ```
 
-**Response:**
+**Response Body:**
 
 > the `read` key in the notification will now be set to `true`
 
@@ -425,7 +425,7 @@ Cookie: authToken=your-auth-token
 PATCH /notification/delete/:notificationId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -459,7 +459,7 @@ Cookie: authToken=your-auth-token
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -485,7 +485,7 @@ Cookie: authToken=your-auth-token
 DELETE /post/delete/:postId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -504,7 +504,7 @@ DELETE /post/delete/:postId
 GET /post/author/:userId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -535,7 +535,7 @@ GET /post/author/:userId
 GET /post/:postId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -575,7 +575,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -613,7 +613,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -639,7 +639,7 @@ Cookie: authToken=your-auth-token
 DELETE /comment/delete/:postId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -658,7 +658,7 @@ DELETE /comment/delete/:postId
 GET /comment/:commentId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -684,7 +684,7 @@ GET /comment/:commentId
 GET /comment/post/:postId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -732,7 +732,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -777,7 +777,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -807,7 +807,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -832,7 +832,7 @@ Cookie: authToken=your-auth-token
 GET /conversation/all
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -867,7 +867,7 @@ Cookie: authToken=your-auth-token
 GET /message/thread/:conversationId
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -917,12 +917,248 @@ Cookie: authToken=your-auth-token
 image=@/path/to/image.jpg
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
 	"message": "image uploaded successfully",
 	"imageUrl": "https://cloudinary.com/image.jpg"
+}
+```
+
+---
+### Spotify
+
+> **please note that all JSON responses in this section will be simplified for my own sanity, songs may contain multiple artists, songs/artists/albums will all have a url attached along with an album image**
+#### Link Account
+
+**Endpoint:** `GET /spotify/auth`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Example:**
+
+```http
+GET /spotify/auth
+```
+
+**Response Body:**
+
+> the user on whatever application, whether that be a front-end web app or mobile application, will have to be redirected to `authorizeURL` to link Spotify they will then be redirected to the call back url
+
+```json
+{
+  "message": "success",
+  "authorizeURL": "https://accounts.spotify.com/authorize..."
+}
+```
+
+---
+##### Callback
+
+**Endpoint:** `GET /spotify/callback?code=:code&state=:state`
+
+**Example:**
+
+```http
+GET /spotify/callback?code=:code&state=:state
+```
+
+**Response Body:**
+
+```json
+{
+	"message": "spotify connected successfully"
+}
+```
+
+---
+#### Top Artists `AND OR` Tracks
+
+> this endpoint allows us to retrieve the current logged in users or any user who has a Spotify account linked, top artists, top tracks or both
+
+> note that if `userId` is never provided in the request, it will default to `req.user.id` from the `authToken` (the person who requests the data)
+
+---
+##### Artists
+
+**Endpoint:** `GET /spotify/top/artists/:userId?`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Example:**
+
+```http
+GET /spotify/top/artists/:userId?
+```
+
+**Response Body:**
+
+```json
+{
+  "artists": [
+    {
+      "id": "artist_123",
+      "name": "Aquatrax",
+      "genres": ["dub techno"],
+      "followers": 196,
+      "popularity": 1
+    },
+    {
+      "id": "artist_456",
+      "name": "Rhythm & Sound",
+      "genres": ["dub techno", "dub"],
+      "followers": 41286,
+      "popularity": 33
+    }
+  ]
+}
+```
+
+---
+##### Tracks
+
+**Endpoint:** `GET /spotify/top/tracks/:userId?`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Example:**
+
+```http
+GET /spotify/top/tracks/:userId?
+```
+
+**Response Body:**
+
+```json
+{
+  "tracks": [
+    {
+      "id": "track_123",
+      "name": "Naga",
+      "album": "Nin92wo 10 Years",
+      "artist": "Masseran",
+      "played_at": "2025-02-20T23:27:56Z"
+    },
+    {
+      "id": "track_456",
+      "name": "XX 12 B2",
+      "album": "XX 12",
+      "artist": "Decoder",
+      "played_at": "2025-02-20T23:22:15Z"
+    }
+  ]
+}
+
+```
+
+---
+##### Both
+
+**Endpoint:** `GET /spotify/top/:userId?`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Example:**
+
+```http
+GET /spotify/top/:userId?
+```
+
+**Response Body:**
+
+```json
+{
+  "artists": [
+    {
+      "id": "artist_123",
+      "name": "Aquatrax",
+      "genres": ["dub techno"],
+      "followers": 196,
+      "popularity": 1
+    },
+    {
+      "id": "artist_456",
+      "name": "Rhythm & Sound",
+      "genres": ["dub techno", "dub"],
+      "followers": 41286,
+      "popularity": 33
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track_123",
+      "name": "Massive Gong",
+      "album": "Collective Perception",
+      "artist": "Cratan",
+      "played_at": "2025-02-20T23:27:56Z"
+    },
+    {
+      "id": "track_456",
+      "name": "XX 12 B2",
+      "album": "XX 12",
+      "artist": "Decoder",
+      "played_at": "2025-02-20T23:22:15Z"
+    }
+  ]
+}
+```
+
+---
+#### Currently Playing
+
+> as before if no `userId` is provided it defaults to self
+
+**Endpoint:** `GET /spotify/playing/:userId?`
+
+**Headers:**
+
+```
+Cookie: authToken=your-auth-token
+Content-Type: application/json
+```
+
+**Example:**
+
+```http
+GET /spotify/playing/:userId?
+```
+
+**Response Body:**
+
+```json
+{
+  "tracks": [
+    {
+      "played_at": 1740094953245,
+      "track": {
+        "id": "track_123",
+        "name": "Uncertain Destiny",
+        "album": "Looking For Balance",
+        "artists": "Dani Durán (ES)"
+      }
+    }
+  ]
 }
 ```
 
@@ -939,7 +1175,7 @@ image=@/path/to/image.jpg
 ANY
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -982,7 +1218,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -1008,7 +1244,7 @@ Cookie: authToken=your-auth-token
 GET /reports/all/1
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
@@ -1058,7 +1294,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Response Body:**
 
 ```json
 {
